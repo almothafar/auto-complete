@@ -9,6 +9,7 @@ The library was `@ngui/auto-complete`, in the ng2-ui organisation's repo, which 
 ## Considered options
 
 - **Keep publishing `@ngui/auto-complete`** while npm still allows it: no rename for users, but the scope belongs to the ng2-ui organisation, and the repository, issues and README links would point at an archived repo.
+- **Rename the public API to match the new scope** (selectors, `NguiAutoComplete*` classes, `--ngui-ac-*` variables): a matching name, at the cost of every user editing their templates, imports and styles, not just one import. The maintainer chose to keep the `ngui` names. If they ever change, it happens in an Angular major, with the old selectors and class names kept as aliases for that major.
 
 ## Consequences
 
