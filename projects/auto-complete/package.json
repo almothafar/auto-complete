@@ -1,17 +1,17 @@
 {
-  "name": "@ngui/auto-complete",
+  "name": "@almothafar/auto-complete",
   "version": "22.0.0",
   "description": "Angular Input Autocomplete",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ng2-ui/auto-complete.git"
+    "url": "git+https://github.com/almothafar/auto-complete.git"
   },
-  "author": "",
+  "author": "Al-Mothafar Al-Hasan",
   "bugs": {
-    "url": "https://github.com/ng2-ui/auto-complete/issues"
+    "url": "https://github.com/almothafar/auto-complete/issues"
   },
-  "homepage": "https://github.com/ng2-ui/auto-complete#readme",
+  "homepage": "https://github.com/almothafar/auto-complete#readme",
   "funding": [
     {
       "type": "github",

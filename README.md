@@ -1,22 +1,25 @@
-# @ngui/auto-complete
+# @almothafar/auto-complete
 
-[![CI](https://img.shields.io/github/actions/workflow/status/ng2-ui/auto-complete/ci.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/ng2-ui/auto-complete/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/@ngui/auto-complete?style=flat-square&logo=npm&color=cb3837)](https://www.npmjs.com/package/@ngui/auto-complete)
-[![npm downloads](https://img.shields.io/npm/dm/@ngui/auto-complete?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@ngui/auto-complete)
+[![CI](https://img.shields.io/github/actions/workflow/status/almothafar/auto-complete/ci.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/almothafar/auto-complete/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@almothafar/auto-complete?style=flat-square&logo=npm&color=cb3837)](https://www.npmjs.com/package/@almothafar/auto-complete)
+[![npm downloads](https://img.shields.io/npm/dm/@almothafar/auto-complete?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@almothafar/auto-complete)
 [![Angular](https://img.shields.io/badge/Angular-22-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev)
-[![types](https://img.shields.io/npm/types/@ngui/auto-complete?style=flat-square)](https://www.npmjs.com/package/@ngui/auto-complete)
-[![license](https://img.shields.io/npm/l/@ngui/auto-complete?style=flat-square&color=blue)](LICENSE.md)
+[![types](https://img.shields.io/npm/types/@almothafar/auto-complete?style=flat-square)](https://www.npmjs.com/package/@almothafar/auto-complete)
+[![license](https://img.shields.io/npm/l/@almothafar/auto-complete?style=flat-square&color=blue)](LICENSE.md)
 
 A versatile Angular autocomplete library that works as both a **directive** (attached to any input) and a **standalone component**.
 
-**[Live Demo](https://ng2-ui.github.io/auto-complete/)**
+**[Live Demo](https://almothafar.github.io/auto-complete/)**
+
+> Coming from `@ngui/auto-complete`? This package continues it with the same API, so switching only means
+> replacing the package name in your `package.json` and imports.
 
 ---
 
 ## Installation
 
 ```bash
-npm install @ngui/auto-complete @angular/cdk
+npm install @almothafar/auto-complete @angular/cdk
 ```
 
 The directive positions its dropdown with the [CDK Overlay](https://material.angular.io/cdk/overlay), so
@@ -33,38 +36,19 @@ The directive positions its dropdown with the [CDK Overlay](https://material.ang
 
 ## Setup
 
-### Standalone (Angular 21+)
+### Standalone
 
 The component and directive are **standalone**. Import them directly into your standalone component
 (or NgModule) `imports`:
 
 ```typescript
-import { NguiAutoCompleteComponent, NguiAutoCompleteDirective } from '@ngui/auto-complete';
+import { NguiAutoCompleteComponent, NguiAutoCompleteDirective } from '@almothafar/auto-complete';
 
 @Component({
   // ...
   imports: [FormsModule, NguiAutoCompleteComponent, NguiAutoCompleteDirective],
 })
 export class MyComponent {}
-```
-
-### NgModule (Angular 20 and below)
-
-`NguiAutoCompleteModule` was **removed in v21** — import the standalone component/directive shown above
-instead. If your app still relies on the NgModule, install the matching major and import the module as
-before:
-
-- **Angular 20** → `npm install @ngui/auto-complete@20` (standalone, but `NguiAutoCompleteModule` is still
-  re-exported for back-compat).
-- **Angular 19 and older** → `npm install @ngui/auto-complete@19`.
-
-```typescript
-import { NguiAutoCompleteModule } from '@ngui/auto-complete';
-
-@NgModule({
-  imports: [BrowserModule, FormsModule, NguiAutoCompleteModule],
-})
-export class AppModule {}
 ```
 
 ---
@@ -302,8 +286,8 @@ variables on an ancestor of the input won't reach it.
 
 ## Angular Version Compatibility
 
-This library follows Angular's versioning: **`@ngui/auto-complete@N.x` supports Angular N**.
-Install the version matching your Angular major (e.g. Angular 22 → `npm install @ngui/auto-complete@22`).
+This library follows Angular's versioning: **`@almothafar/auto-complete@N.x` supports Angular N**.
+Install the version matching your Angular major (e.g. Angular 22 → `npm install @almothafar/auto-complete@22`).
 
 ---
 
@@ -312,7 +296,7 @@ Install the version matching your Angular major (e.g. Angular 22 → `npm instal
 ### Quick start
 
 ```bash
-git clone https://github.com/ng2-ui/auto-complete.git
+git clone https://github.com/almothafar/auto-complete.git
 cd auto-complete
 pnpm install
 
@@ -339,15 +323,14 @@ pnpm start
 ### Publish a new version
 
 ```bash
-# 1. Update version in projects/auto-complete/package.json
-# 2. Build the library. This also copies README/CHANGELOG/MIGRATION/LICENSE
-#    into dist/ for you (via the copy-lib script).
+# 1. Update version in projects/auto-complete/package.json and add the CHANGELOG.md entry
+# 2. Build the library. This also copies README/CHANGELOG/MIGRATION/LICENSE into dist/ (copy-lib)
 pnpm run build-lib:prod
 
-# 3. Move into the built output — do NOT run npm publish from the project root
-#    (the root package.json is private and will fail)
+# 3. Stage it from the built output (not the private root package), then approve it with 2FA
 cd dist
-npm publish --access public
+npm stage publish --access public
+npm stage approve <stage-id>   # or the Staged Packages tab on npmjs.com
 ```
 
 ---
@@ -357,11 +340,11 @@ npm publish --access public
 This library is maintained by a small team with limited time — every contribution genuinely helps keep it alive and improving. If you use it and find it useful, here are easy ways to give back:
 
 - **Found a bug?** Open an issue with a clear description and a minimal reproduction
-- **Have an idea?** Check the [open issues](https://github.com/ng2-ui/auto-complete/issues) first, then open a new one if needed
+- **Have an idea?** Check the [open issues](https://github.com/almothafar/auto-complete/issues) first, then open a new one if needed
 - **Want to fix something?** Pull requests are always welcome — small focused PRs are easiest to review
 - **Using it at work?** A GitHub star goes a long way for visibility
 
-Issues and pull requests: [github.com/ng2-ui/auto-complete](https://github.com/ng2-ui/auto-complete).
+Issues and pull requests: [github.com/almothafar/auto-complete](https://github.com/almothafar/auto-complete).
 
 ## Changelog
 

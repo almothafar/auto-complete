@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea or enhancement for @ngui/auto-complete
+description: Suggest an idea or enhancement for @almothafar/auto-complete
 labels: ['enhancement']
 body:
   - type: textarea

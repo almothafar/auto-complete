@@ -1,6 +1,6 @@
 # GitHub Copilot instructions
 
-Custom instructions for **GitHub Copilot** in the `@ngui/auto-complete` repository. Self-contained; scope
+Custom instructions for **GitHub Copilot** in the `@almothafar/auto-complete` repository. Self-contained; scope
 is code authoring and review. Stay in your lane — do not edit other agents' instruction files (e.g.
 `CLAUDE.md`).
 
