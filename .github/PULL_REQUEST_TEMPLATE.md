@@ -1,5 +1,5 @@
 <!--
-Thanks for contributing to @ngui/auto-complete!
+Thanks for contributing to @almothafar/auto-complete!
 Keep PRs small and focused on a single concern — it makes review (and the changelog) much easier.
 -->
 

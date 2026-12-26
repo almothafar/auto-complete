@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with @ngui/auto-complete
+description: Report a problem with @almothafar/auto-complete
 labels: ['bug']
 body:
   - type: markdown
@@ -12,9 +12,9 @@ body:
     attributes:
       label: Prerequisites
       options:
-        - label: I am running the latest version of `@ngui/auto-complete`
+        - label: I am running the latest version of `@almothafar/auto-complete`
           required: true
-        - label: I checked the [README](https://github.com/ng2-ui/auto-complete#usage) and found no answer
+        - label: I checked the [README](https://github.com/almothafar/auto-complete#usage) and found no answer
           required: true
         - label: I searched existing issues and this has not already been reported
           required: true
@@ -53,8 +53,8 @@ body:
   - type: input
     id: lib-version
     attributes:
-      label: '@ngui/auto-complete version'
-      placeholder: 20.0.0
+      label: '@almothafar/auto-complete version'
+      placeholder: 22.0.0
     validations:
       required: true
   - type: textarea
