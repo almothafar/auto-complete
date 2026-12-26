@@ -1,7 +1,6 @@
 # Migration Guide
 
-Upgrade notes for breaking changes between major versions of `@almothafar/auto-complete`. The major version
-tracks the supported Angular major (`@almothafar/auto-complete@N` ⇒ Angular `N`).
+Upgrade notes for breaking changes between major versions of `@almothafar/auto-complete`. The major version tracks the supported Angular major (`@almothafar/auto-complete@N` ⇒ Angular `N`).
 
 ---
 
