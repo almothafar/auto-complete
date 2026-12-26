@@ -1,0 +1,33 @@
+name: PR Title
+
+# PRs are squash-merged, so the PR title becomes the commit on master. This keeps every title in Conventional Commit form (`type: description`), which is what release-please reads.
+
+on:
+  # Any base branch, so stacked PRs are checked too.
+  pull_request:
+    types: [ opened, edited, synchronize, reopened ]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  lint-pr-title:
+    name: Conventional Commit title
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            refactor
+            docs
+            build
+            ci
+            chore
+            test
+            style
+            revert

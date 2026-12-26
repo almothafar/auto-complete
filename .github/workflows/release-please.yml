@@ -1,0 +1,81 @@
+name: Release Please
+
+# On every push to master, release-please keeps a standing release PR that bumps the version and CHANGELOG.md from the Conventional Commit PR titles. Merging that PR tags vX.Y.Z and creates the GitHub release, and the publish job then stages that version on npm through trusted publishing (OIDC), so no npm token is stored. A maintainer approves the staged version with 2FA before it goes live. See adr/0002-releases-are-staged-on-npm-by-release-please.md.
+#
+# The publish job lives here, not in a workflow on the release event, because a release created with GITHUB_TOKEN does not trigger other workflows.
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+# One run at a time: parallel runs could race on the single release PR. Don't cancel the running one; the latest queued run sees every merged commit anyway.
+concurrency:
+  group: release-please-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release PR & tag
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    name: Build & stage on npm
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+
+      # Installs pnpm (from packageManager), Node.js 24 and the dependencies (frozen lockfile) in one step.
+      - name: Set up pnpm, Node.js and dependencies
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          cache: true
+          require-lockfile: true
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Build library
+        run: pnpm run build-lib:prod
+
+      - name: Test (library)
+        run: pnpm exec ng test auto-complete --watch=false
+
+      - name: Check tag matches package version
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          PKG_VERSION=$(node -p "require('./dist/package.json').version")
+          if [ "v$PKG_VERSION" != "$TAG" ]; then
+            echo "Tag $TAG does not match package version $PKG_VERSION"
+            exit 1
+          fi
+
+      # Trusted publishing needs npm 11.5.1+ and staged publishing 11.15.0+, so run a current npm 11 through pnpm instead of relying on the npm that comes with the Node.js runtime.
+      - name: Stage on npm
+        working-directory: dist
+        run: pnpm dlx npm@11 stage publish --access public --provenance

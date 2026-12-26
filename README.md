@@ -1,18 +1,12 @@
 # @almothafar/auto-complete
 
-[![CI](https://img.shields.io/github/actions/workflow/status/almothafar/auto-complete/ci.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/almothafar/auto-complete/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/@almothafar/auto-complete?style=flat-square&logo=npm&color=cb3837)](https://www.npmjs.com/package/@almothafar/auto-complete)
-[![npm downloads](https://img.shields.io/npm/dm/@almothafar/auto-complete?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@almothafar/auto-complete)
-[![Angular](https://img.shields.io/badge/Angular-22-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev)
-[![types](https://img.shields.io/npm/types/@almothafar/auto-complete?style=flat-square)](https://www.npmjs.com/package/@almothafar/auto-complete)
-[![license](https://img.shields.io/npm/l/@almothafar/auto-complete?style=flat-square&color=blue)](LICENSE.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/almothafar/auto-complete/ci.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/almothafar/auto-complete/actions/workflows/ci.yml) [![npm version](https://img.shields.io/npm/v/@almothafar/auto-complete?style=flat-square&logo=npm&color=cb3837)](https://www.npmjs.com/package/@almothafar/auto-complete) [![npm downloads](https://img.shields.io/npm/dm/@almothafar/auto-complete?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@almothafar/auto-complete) [![Angular](https://img.shields.io/badge/Angular-22-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev) [![types](https://img.shields.io/npm/types/@almothafar/auto-complete?style=flat-square)](https://www.npmjs.com/package/@almothafar/auto-complete) [![license](https://img.shields.io/npm/l/@almothafar/auto-complete?style=flat-square&color=blue)](LICENSE.md)
 
 A versatile Angular autocomplete library that works as both a **directive** (attached to any input) and a **standalone component**.
 
 **[Live Demo](https://almothafar.github.io/auto-complete/)**
 
-> Coming from `@ngui/auto-complete`? This package continues it with the same API, so switching only means
-> replacing the package name in your `package.json` and imports.
+> Coming from `@ngui/auto-complete`? This package continues it with the same API, so switching only means replacing the package name in your `package.json` and imports.
 
 ---
 
@@ -22,24 +16,20 @@ A versatile Angular autocomplete library that works as both a **directive** (att
 npm install @almothafar/auto-complete @angular/cdk
 ```
 
-The directive positions its dropdown with the [CDK Overlay](https://material.angular.io/cdk/overlay), so
-`@angular/cdk` is a peer dependency and your app must include the CDK overlay styles **once**:
+The directive positions its dropdown with the [CDK Overlay](https://material.angular.io/cdk/overlay), so `@angular/cdk` is a peer dependency and your app must include the CDK overlay styles **once**:
 
 ```scss
 /* styles.scss — skip this if you already import an Angular Material theme (it bundles them) */
 @import '@angular/cdk/overlay-prebuilt.css';
 ```
 
-> **Styling the dropdown:** because the directive renders its dropdown in an overlay at the document root,
-> any custom dropdown styles (e.g. classes used by a `list-formatter` or template) must be **global**, not
-> scoped to an ancestor of the input. See [Theming](#theming) to restyle it with CSS variables.
+> **Styling the dropdown:** because the directive renders its dropdown in an overlay at the document root, any custom dropdown styles (e.g. classes used by a `list-formatter` or template) must be **global**, not scoped to an ancestor of the input. See [Theming](#theming) to restyle it with CSS variables.
 
 ## Setup
 
 ### Standalone
 
-The component and directive are **standalone**. Import them directly into your standalone component
-(or NgModule) `imports`:
+The component and directive are **standalone**. Import them directly into your standalone component (or NgModule) `imports`:
 
 ```typescript
 import { NguiAutoCompleteComponent, NguiAutoCompleteDirective } from '@almothafar/auto-complete';
@@ -57,8 +47,7 @@ export class MyComponent {}
 
 ### As a Directive
 
-Attach to any element containing an `input`. The directive is a `ControlValueAccessor`, so it binds with
-`[(ngModel)]` like any form control:
+Attach to any element containing an `input`. The directive is a `ControlValueAccessor`, so it binds with `[(ngModel)]` like any form control:
 
 ```html
 <!-- Directly on an input -->
@@ -117,9 +106,7 @@ searchFn = (keyword: string): Observable<any> => {
 
 ### Custom dropdown templates
 
-Pass Angular `ng-template`s for custom rendering: `itemTemplate` (each row — receives the item as
-`$implicit` and the row index as `index`), `headerTemplate` (a header row), and `loadingTemplate` (shown
-while remote data loads). They work on both the component and the directive:
+Pass Angular `ng-template`s for custom rendering: `itemTemplate` (each row — receives the item as `$implicit` and the row index as `index`), `headerTemplate` (a header row), and `loadingTemplate` (shown while remote data loads). They work on both the component and the directive:
 
 ```html
 <input ngui-auto-complete [(ngModel)]="myValue" [source]="myArray"
@@ -135,10 +122,7 @@ while remote data loads). They work on both the component and the directive:
 
 ## API Reference
 
-One reference for both surfaces. The **Applies to** column says whether each option works on the directive
-(`[ngui-auto-complete]`), the component (`<ngui-auto-complete>`), or both. Every option keeps its
-kebab-case attribute name; numeric/boolean inputs accept both the attribute form (`min-chars="2"`) and the
-bound form (`[min-chars]="2"`).
+One reference for both surfaces. The **Applies to** column says whether each option works on the directive (`[ngui-auto-complete]`), the component (`<ngui-auto-complete>`), or both. Every option keeps its kebab-case attribute name; numeric/boolean inputs accept both the attribute form (`min-chars="2"`) and the bound form (`[min-chars]="2"`).
 
 ### Value & forms
 
@@ -204,9 +188,7 @@ Interaction and selection behavior.
 | `open-direction` | `'auto' \| 'up' \| 'down'` | `'auto'` | Both | Preferred side. For the directive (CDK overlay) `up`/`down` set the preference and the overlay still flips when there isn't room; for the component, `up` renders above via CSS and `auto`/`down` keep it below |
 | `z-index` | `number` | `1` | Directive | z-index of the dropdown overlay. Rarely needed — the CDK overlay already renders above page content; only useful to order overlapping overlays |
 
-> **RTL:** there is no RTL input — the directive's overlay follows the input's computed direction, and the
-> component's drop-up anchors via logical CSS (`inset-inline-start`). Just set `dir="rtl"` on the element or
-> an ancestor (or the document direction).
+> **RTL:** there is no RTL input — the directive's overlay follows the input's computed direction, and the component's drop-up anchors via logical CSS (`inset-inline-start`). Just set `dir="rtl"` on the element or an ancestor (or the document direction).
 
 ### Events
 
@@ -230,10 +212,7 @@ interface NguiAutoCompleteSelection<T = any> {
 
 ### Type inference
 
-`NguiAutoCompleteComponent<T = any>` is generic. Bind a typed `[source]` (a typed array or a function
-returning `Observable<T[]>`) and Angular infers the item type — `[(value)]`, `(valueSelected)`
-(`NguiAutoCompleteSelection<T>`) and the `itemTemplate` context are then all typed with no extra
-annotation:
+`NguiAutoCompleteComponent<T = any>` is generic. Bind a typed `[source]` (a typed array or a function returning `Observable<T[]>`) and Angular infers the item type — `[(value)]`, `(valueSelected)` (`NguiAutoCompleteSelection<T>`) and the `itemTemplate` context are then all typed with no extra annotation:
 
 ```html
 <ngui-auto-complete [source]="cities" [(value)]="city" (valueSelected)="onPick($event)"></ngui-auto-complete>
@@ -245,17 +224,13 @@ city?: City;
 onPick(e: NguiAutoCompleteSelection<City>) { /* e.item is City */ }
 ```
 
-It defaults to `any`, so existing templates are unaffected. The directive (`[ngui-auto-complete]`) stays
-loosely typed — Angular can't infer a generic for an attribute directive in templates, so its
-`(valueSelected)` payload is `NguiAutoCompleteSelection<any>`.
+It defaults to `any`, so existing templates are unaffected. The directive (`[ngui-auto-complete]`) stays loosely typed — Angular can't infer a generic for an attribute directive in templates, so its `(valueSelected)` payload is `NguiAutoCompleteSelection<any>`.
 
 ---
 
 ## Theming
 
-Restyle the dropdown by overriding these CSS variables. Each has a sensible default, so set only what you
-need. Set them on `:root` — the directive's dropdown renders in an overlay at the document root, so
-variables on an ancestor of the input won't reach it.
+Restyle the dropdown by overriding these CSS variables. Each has a sensible default, so set only what you need. Set them on `:root` — the directive's dropdown renders in an overlay at the document root, so variables on an ancestor of the input won't reach it.
 
 | Variable | Default | Controls |
 |----------|---------|----------|
@@ -286,8 +261,7 @@ variables on an ancestor of the input won't reach it.
 
 ## Angular Version Compatibility
 
-This library follows Angular's versioning: **`@almothafar/auto-complete@N.x` supports Angular N**.
-Install the version matching your Angular major (e.g. Angular 22 → `npm install @almothafar/auto-complete@22`).
+This library follows Angular's versioning: **`@almothafar/auto-complete@N.x` supports Angular N**. Install the version matching your Angular major (e.g. Angular 22 → `npm install @almothafar/auto-complete@22`).
 
 ---
 
@@ -322,16 +296,7 @@ pnpm start
 
 ### Publish a new version
 
-```bash
-# 1. Update version in projects/auto-complete/package.json and add the CHANGELOG.md entry
-# 2. Build the library. This also copies README/CHANGELOG/MIGRATION/LICENSE into dist/ (copy-lib)
-pnpm run build-lib:prod
-
-# 3. Stage it from the built output (not the private root package), then approve it with 2FA
-cd dist
-npm stage publish --access public
-npm stage approve <stage-id>   # or the Staged Packages tab on npmjs.com
-```
+Releases are cut by [release-please](https://github.com/googleapis/release-please). Merging its standing "chore: release X.Y.Z" PR tags the version, and the **Release Please** workflow builds, tests and stages it on npm through trusted publishing. A maintainer then approves the staged version on npmjs.com (**Staged Packages** tab) or with `npm stage approve <stage-id>`. Never bump the version by hand.
 
 ---
 
